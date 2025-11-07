@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Основные идентификаторы проекта -->
+    <groupId>org.junit</groupId>
+    <artifactId>junit</artifactId>
+    <version>4.13.2</version> <!-- Исправленная версия -->
+
+    <name>JUnit</name> <!-- Исправлено название -->
+    <description>JUnit - это фреймворк для модульного тестирования в Java, созданный Эрихом Гаммой и Кентом Беком.</description>
+    <url>http://junit.org</url>
+    <inceptionYear>2002</inceptionYear> <!-- Исправлен год основания -->
+
+    <!-- Информация об организации -->
+    <organization>
+        <name>JUnit</name>
+        <url>http://www.junit.org</url>
+    </organization>
+
+    <!-- Информация о лицензии -->
+    <licenses>
+        <license>
+            <name>Eclipse Public License 1.0</name> <!-- Исправлено название лицензии -->
+            <url>http://www.eclipse.org/legal/epl-v10.html</url> <!-- Исправленный URL -->
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <!-- Дополнительная информация о проекте -->
+    <issueManagement>
+        <system>GitHub Issues</system>
+        <url>https://github.com/junit-team/junit4/issues</url>
+    </issueManagement>
+
+    <scm>
+        <connection>scm:git:https://github.com/junit-team/junit4.git</connection>
+        <developerConnection>scm:git:https://github.com/junit-team/junit4.git</developerConnection>
+        <url>https://github.com/junit-team/junit4</url>
+    </scm>
+
+    <!-- Список основных разработчиков -->
+    <developers>
+        <developer>
+            <name>JUnit Team</name>
+        </developer>
+        <developer>
+            <name>Kevin Conway</name>
+        </developer>
+        <developer>
+            <name>Marc Philipp</name>
+        </developer>
+        <developer>
+            <name>David Saff</name>
+        </developer>
+        <developer>
+            <name>Stefan Birkner</name> <!-- Исправлена фамилия -->
+        </developer>
+    </developers>
+</project>
