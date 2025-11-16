@@ -158,7 +158,7 @@ public class Main {
         return path;
     }
 
-    // Picks a reachable target with the largest finite distance.
+    // Picks a reachable target with the largest finite distance
     private static int findFarthestReachable(int[] distances, int source) {
         int best = -1;
         int bestDist = Integer.MIN_VALUE;

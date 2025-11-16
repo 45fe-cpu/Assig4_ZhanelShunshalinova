@@ -15,7 +15,10 @@ public class PathFinder {
         this.metrics = metrics;
     }
 
-
+    /**
+     * Computes shortest paths in a DAG using topological order.
+     * This method follows standard DP relaxation over a DAG.
+     */
     public PathResult findShortestPaths(Graph dag, int source, List<Integer> topoOrder) {
         int n = dag.getNodeCount();
         int[] dist = new int[n];
@@ -29,16 +32,17 @@ public class PathFinder {
 
         for (int node : topoOrder) {
             if (dist[node] != Integer.MAX_VALUE) {
+
                 for (Edge edge : dag.getEdgesFrom(node)) {
 
-                    metrics.incrementEdgeTraversals(); // считаем обходы рёбер
+                    metrics.incrementEdgeTraversals(); // count edges
 
                     int newDist = dist[node] + edge.getWeight();
                     if (newDist < dist[edge.getTo()]) {
                         dist[edge.getTo()] = newDist;
                         pred[edge.getTo()] = node;
 
-                        metrics.incrementRelaxations(); // добавляем relaxations
+                        metrics.incrementRelaxations(); // count relaxations
                     }
                 }
             }
@@ -46,16 +50,19 @@ public class PathFinder {
 
         long time = metrics.stopTimer();
 
+        // criticalPathLength = 0, because this method doesn’t compute actual path
         return new PathResult(dist, pred, new ArrayList<>(), 0, time);
     }
 
-
+    /**
+     * Computes longest paths by flipping weights and reusing shortest-path logic.
+     */
     public PathResult findLongestPaths(Graph dag, int source, List<Integer> topoOrder) {
 
         Graph inverted = invertWeights(dag);
         PathResult result = findShortestPaths(inverted, source, topoOrder);
 
-        // Обратно инвертируем веса
+        // Restore real longest distances
         for (int i = 0; i < result.distances.length; i++) {
             if (result.distances[i] != Integer.MAX_VALUE) {
                 result.distances[i] = -result.distances[i];
@@ -65,13 +72,17 @@ public class PathFinder {
         return result;
     }
 
-
+    /**
+     * Computes the critical (longest) path in a DAG by trying all possible sources.
+     */
     public PathResult findCriticalPath(Graph dag, List<Integer> topoOrder) {
 
         int maxLength = Integer.MIN_VALUE;
         int[] bestDistances = null;
         int[] bestPred = null;
         List<Integer> bestPath = new ArrayList<>();
+
+        metrics.startTimer();
 
         for (int source = 0; source < dag.getNodeCount(); source++) {
             PathResult result = findLongestPaths(dag, source, topoOrder);
@@ -88,10 +99,15 @@ public class PathFinder {
             }
         }
 
-        return new PathResult(bestDistances, bestPred, bestPath, maxLength);
+        long time = metrics.stopTimer();
+
+        // ✔ FIX: now we pass 5 arguments (added time)
+        return new PathResult(bestDistances, bestPred, bestPath, maxLength, time);
     }
 
-
+    /**
+     * Reconstructs path from predecessor tree.
+     */
     public List<Integer> reconstructPath(int target, int[] predecessors) {
         List<Integer> path = new ArrayList<>();
 
@@ -103,7 +119,9 @@ public class PathFinder {
         return path;
     }
 
-
+    /**
+     * Creates a graph with inverted edge weights (useful for longest-path logic).
+     */
     private Graph invertWeights(Graph graph) {
         Graph inverted = new Graph(graph.getNodeCount(), graph.isDirected());
 

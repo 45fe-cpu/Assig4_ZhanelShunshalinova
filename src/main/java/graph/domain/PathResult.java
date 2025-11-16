@@ -7,12 +7,18 @@ public class PathResult {
     public final int[] predecessors;
     public final List<Integer> criticalPath;
     public final int criticalPathLength;
+    public final long timeNs; // optional metric
 
-    public PathResult(int[] distances, int[] predecessors,
-                      List<Integer> criticalPath, int criticalPathLength) {
+    public PathResult(int[] distances,
+                      int[] predecessors,
+                      List<Integer> criticalPath,
+                      int criticalPathLength,
+                      long timeNs) {
+
         this.distances = distances;
         this.predecessors = predecessors;
         this.criticalPath = criticalPath;
         this.criticalPathLength = criticalPathLength;
+        this.timeNs = timeNs;
     }
 }
