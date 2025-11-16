@@ -2,25 +2,26 @@ package graph.domain;
 
 import java.util.Objects;
 
-
+/**
+ * Represents a directed weighted edge in a graph.
+ * Immutable value-object used across use cases.
+ */
 public class Edge {
+
     private final int from;
     private final int to;
     private final int weight;
 
-    // Конструктор для взвешенного графа
     public Edge(int from, int to, int weight) {
         this.from = from;
         this.to = to;
         this.weight = weight;
     }
 
-    // Конструктор для невзвешенного графа
     public Edge(int from, int to) {
         this(from, to, 1);
     }
 
-    // Геттеры
     public int getFrom() {
         return from;
     }
@@ -41,9 +42,9 @@ public class Edge {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Edge edge = (Edge) obj;
-        return from == edge.from && to == edge.to && weight == edge.weight;
+        if (!(obj instanceof Edge)) return false;
+        Edge other = (Edge) obj;
+        return from == other.from && to == other.to && weight == other.weight;
     }
 
     @Override
